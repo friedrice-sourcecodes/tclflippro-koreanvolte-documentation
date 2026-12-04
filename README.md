@@ -11,10 +11,11 @@ Codex (GPT-Astra 6.2) 사용
 
 ## 적용
 
-1. 변경 전 설정을 백업한다. 이번 작업에서는 순정 GPT 파티션 58개도 별도 보존했다.
+1. 변경 전 설정을 백업한다.
 2. 순정 다이얼러에서 `##3424#` → **Enable Diag**. Serial은 끈다.
 3. 아래 출처의 LG U+ MBN에서 EFS payload를 추출한다.
-4. 기존 EFS 파일에 아래 값을 쓰고 다시 읽어 일치 여부를 확인한 뒤 재부팅한다.
+4. 기존 EFS 파일에 아래 값을 쓰고 다시 읽어 일치 여부를 확인한 뒤 재부팅한다.(이 과정은 본인이 사용하는 에이전트를 통해 진행하면 편함)
+5. 작업 완료 후 adb를 통해서 추가적으로 로그를 읽어 검증 가능
 
 | EFS 경로: `/nv/item_files/ims/` 아래 | 적용 내용 | 부팅·초기화 후 |
 |---|---|---|
@@ -27,7 +28,7 @@ Codex (GPT-Astra 6.2) 사용
 
 이번 기기는 USB `05c6:901b` 또는 `05c6:903a`의 interface 1, bulk IN `0x83` / OUT `0x02`에서 DIAG에 접근했다. EFS subsystem `0x13`의 OPEN/READ/WRITE/CLOSE로 기존 파일을 변경했고, 삭제·생성·잘라내기 없이 같은 길이로 덮어썼다. 루팅·부트로더 언락·SPC 해제는 필요하지 않았다.
 
-추출에 사용한 [mcfg_tools](https://github.com/Biktorgj/mcfg_tools)는 EFS 파일 앞에 메타데이터 1바이트를 포함한다. **이 도구의 출력에서는 그 1바이트를 제거한 payload를 쓴다.** 다른 추출기가 이미 제거한 경우에는 다시 제거하면 안 된다. 길이와 SHA-256은 [verified-settings.json](verified-settings.json) 참조.
+추출에 사용한 [mcfg_tools](https://github.com/Biktorgj/mcfg_tools)는 EFS 파일 앞에 메타데이터 1바이트를 포함한다. **이 도구의 출력에서는 그 1바이트를 제거한 payload를 쓴다.** 다른 추출기가 이미 제거한 경우에는 다시 제거하면 안 된다.
 
 ## 짧은 분석
 
