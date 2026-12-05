@@ -1,0 +1,11 @@
+{
+  "checked_date": "2026-12-05",
+  "configuration_files": 10,
+  "config_source_match": true,
+  "included_device_backup": false,
+  "included_SIP_DIAG_raw": false,
+  "known_identifiers_found": false,
+  "absolute_home_paths_found": false,
+  "downloader_hash_and_overwrite_checks": true,
+  "third_party_binaries_mirrored": false
+}

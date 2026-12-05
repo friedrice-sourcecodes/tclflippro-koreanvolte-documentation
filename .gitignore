@@ -1,0 +1,11 @@
+downloads/
+backups/
+private/
+*.qcn
+*.qcn.xml
+*.pcap
+*.pcapng
+__pycache__/
+*.pyc
+IMSVideoDynamicConfig.original.bin
+IMSVideoDynamicConfig.AT.bin

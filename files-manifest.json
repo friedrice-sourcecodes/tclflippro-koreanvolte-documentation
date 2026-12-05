@@ -1,0 +1,21 @@
+{
+  "checked_date": "2026-12-05",
+  "download_only": true,
+  "TCL_OStore_appscmd_install_verified": false,
+  "assets": [
+    {
+      "name": "appscmd",
+      "version": "0.1.0",
+      "url": "https://github.com/gogogoghost/appscmd/releases/download/0.1.0/appscmd",
+      "bytes": 1350712,
+      "sha256": "7cac3c9cd14a02a62b91a06ff148760cd51a1ad573b1d11e78e00222c1f162b7"
+    },
+    {
+      "name": "ostore.zip",
+      "version": "1.3.0",
+      "url": "https://github.com/gogogoghost/ostore-solid/releases/download/1.3.0/ostore.zip",
+      "bytes": 75838,
+      "sha256": "720f0b51e2b1ff6c44307bd3abcab023908011dd73776731e215973ba896049c"
+    }
+  ]
+}

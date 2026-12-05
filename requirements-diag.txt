@@ -1,0 +1,5 @@
+# Optional dependencies matching the Python DIAG environment used for this work.
+# Offline patch_video_tag.py and fetch_files.py need only the standard library.
+# A DIAG EFS uploader is NOT included or installed by this requirements file.
+pyusb==1.3.1
+libusb-package==1.0.30.1
