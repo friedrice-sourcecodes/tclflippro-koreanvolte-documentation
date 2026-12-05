@@ -1,7 +1,10 @@
 # TCL Flip Pro · LG U+ VoLTE
 
 이 문서는 OpenAI Codex에서 GPT-6.1 Sol을 사용해 로그를 분석하고, 설정 파일을 검증하고, 작업 내용을 정리했다. 실제 단말 조작과 발신·문자·착신 시험은 직접 진행했다. 아래 내용은 TCL Flip Pro 한 대에서 확인한 기록이다.
-<img width="240" height="320" alt="2026-12-05-21-26-23" src="https://github.com/user-attachments/assets/15a3ac01-033b-474a-8b3f-c1c0c2de7151" />TCL **4056L / Gflip5_USCC**, KaiOS 3.0, 펌웨어 **v5G5U**, Qualcomm QM215에서 확인한 
+
+<img width="240" height="320" alt="2026-12-05-21-26-23" src="https://github.com/user-attachments/assets/15a3ac01-033b-474a-8b3f-c1c0c2de7151" />
+
+TCL **4056L / Gflip5_USCC**, KaiOS 3.0, 펌웨어 **v5G5U**, Qualcomm QM215에서 확인한 
 **무루팅 LG U+ VoLTE 발신·문자 활성화 및 착신 해결 방법**.
 대한민국에 이 기기를 보유한 사람이 나 혼자일 것 같지만 보존의 차원에서 repo로 만들어놓음
 
