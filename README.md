@@ -1,6 +1,7 @@
 # TCL Flip Pro · LG U+ VoLTE
 
 TCL **4056L / Gflip5_USCC**, KaiOS 3.0, 펌웨어 **v5G5U**, Qualcomm QM215에서 확인한 **무루팅 LG U+ VoLTE 발신·문자 활성화 및 착신 해결 방법**.
+대한민국에 이 기기를 보유한 사람이 나 혼자일 것 같지만 보존의 차원에서 repo로 만들어놓음
 
 ## 확인 결과
 
