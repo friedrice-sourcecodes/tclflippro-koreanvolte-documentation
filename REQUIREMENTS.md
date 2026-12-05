@@ -5,8 +5,10 @@
 | 작업 | 이 저장소에서의 상태 |
 |---|---|
 | TCL 4056L / v5G5U LG U+ VoLTE | 발신·문자 초기 동작, AT 앱 등록 및 사용자 착신 성공 확인 |
-| OStore-Solid | 공식 배포 파일·사용 조건 확인. 이 TCL에서 설치·실행 완료는 미확인 |
-| 기기용 appscmd | 공식 배포 파일·소켓·데몬 구조 확인. 이 TCL에서 설치 브리지 동작은 미확인 |
+| OStore-Solid | 사용자 확인: 내부 메뉴 기능으로 작동. 완전한 동작은 보장하지 않음 |
+| 기기용 appscmd | OStore와 함께 사용하는 도구. 전체 명령·설치 경로의 완전한 동작은 별도 검증하지 않음 |
+
+**외부 앱 설치 시 설치 파일을 단말 내부 저장소로 옮겨야 한다.** 내부 메뉴에서의 동작과 모든 외부 앱의 설치·실행 호환성은 구분한다.
 
 VoLTE의 무루팅 DIAG 변경 성공이 앱 설치 권한 확보를 의미하지는 않는다. OStore와 appscmd upstream의 대상은 KaiOS 3.1 / Nokia 2780이며 이 단말은 KaiOS 3.0이다.
 
@@ -66,7 +68,7 @@ adb shell ls -l /data/local/tmp/apps-uds.sock
 
 ## 브리지가 준비된 기기에서의 사용 순서
 
-아래는 upstream 방식이며, 이 TCL에서 완료된 설치 성공 기록과 구분한다.
+아래는 upstream의 ADB 사용 예시다. 이 단말에서 확인한 내부 메뉴 방식과 구분하며, 전체 명령이 완벽하게 동작한다고 보장하지 않는다. 외부 앱의 설치 ZIP은 먼저 단말 내부 저장소로 옮긴다. 아래 예시는 내부 저장소의 `/data/local/tmp/`를 사용한다.
 
 ```sh
 adb push downloads/appscmd /data/local/tmp/appscmd

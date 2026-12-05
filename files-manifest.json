@@ -1,7 +1,6 @@
 {
   "checked_date": "2026-12-05",
   "download_only": true,
-  "TCL_OStore_appscmd_install_verified": false,
   "assets": [
     {
       "name": "appscmd",
@@ -17,5 +16,6 @@
       "bytes": 75838,
       "sha256": "720f0b51e2b1ff6c44307bd3abcab023908011dd73776731e215973ba896049c"
     }
-  ]
+  ],
+  "TCL_usage_status": "User reports internal menu functionality works, but functionality is incomplete; external app installation files must be moved to internal storage."
 }

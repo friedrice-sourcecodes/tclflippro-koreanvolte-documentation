@@ -19,7 +19,7 @@ TCL **4056L / Gflip5_USCC**, KaiOS 3.0, 펌웨어 **v5G5U**, Qualcomm QM215에�
 - [공식 OStore·appscmd 파일 다운로드 도구](fetch_files.py) · [버전·해시 목록](files-manifest.json)
 - [선택적 Python DIAG 의존성](requirements-diag.txt)
 
-OStore·appscmd는 upstream 사용 조건을 정리한 것이며, 이 TCL에서 설치 성공을 확인한 단계는 아니다. 바이너리는 원 배포처에서 버전과 해시를 확인해 받는다.
+OStore·appscmd는 내부 메뉴 기능으로 작동하지만 완벽히 작동한다고 보기는 어렵다. **외부 앱 설치 시 설치 파일을 단말 내부 저장소로 옮겨야 한다.** 바이너리는 원 배포처에서 버전과 해시를 확인해 받는다.
 
 ## 적용 순서
 
