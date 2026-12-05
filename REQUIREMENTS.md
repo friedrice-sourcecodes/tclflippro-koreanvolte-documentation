@@ -1,16 +1,18 @@
 # 작업 요구사항과 필요한 파일
 
+이 문서는 OpenAI Codex에서 GPT-6.1 Sol을 사용해 로그를 분석하고, 설정 파일을 검증하고, 작업 내용을 정리했다. 실제 단말 조작과 발신·문자·착신 시험은 직접 진행했다. 아래 내용은 TCL Flip Pro 한 대에서 확인한 기록이다.
+
 ## 검증 범위
 
 | 작업 | 이 저장소에서의 상태 |
 |---|---|
-| TCL 4056L / v5G5U LG U+ VoLTE | 발신·문자 초기 동작, AT 앱 등록 및 사용자 착신 성공 확인 |
-| OStore-Solid | 사용자 확인: 내부 메뉴 기능으로 작동. 완전한 동작은 보장하지 않음 |
+| TCL 4056L / v5G5U LG U+ VoLTE | 발신·문자 초기 동작, AT 앱 등록 및 실제 착신 성공 확인 |
+| OStore-Solid | 내부 메뉴 기능은 작동하나, 완벽하게 동작하는 상태는 아님 |
 | 기기용 appscmd | OStore와 함께 사용하는 도구. 전체 명령·설치 경로의 완전한 동작은 별도 검증하지 않음 |
 
 **외부 앱 설치 시 설치 파일을 단말 내부 저장소로 옮겨야 한다.** 내부 메뉴에서의 동작과 모든 외부 앱의 설치·실행 호환성은 구분한다.
 
-VoLTE의 무루팅 DIAG 변경 성공이 앱 설치 권한 확보를 의미하지는 않는다. OStore와 appscmd upstream의 대상은 KaiOS 3.1 / Nokia 2780이며 이 단말은 KaiOS 3.0이다.
+VoLTE의 무루팅 DIAG 변경 성공이 앱 설치 권한 확보를 의미하지는 않는다. OStore와 appscmd 원 프로젝트의 대상은 KaiOS 3.1 / Nokia 2780이며 이 단말은 KaiOS 3.0이다.
 
 ## VoLTE
 
@@ -53,7 +55,7 @@ python3 fetch_files.py
 
 - ADB 활성화·연결 허용. DIAG와 ADB는 별개다.
 - 기기에서 `/data/local/tmp/apps-uds.sock`을 제공하는 앱 설치 브리지와 그 소켓에 접근할 권한.
-- upstream은 SELinux permissive를 선행 조건으로 안내한다. 본 저장소는 이 TCL에서 그 조건을 마련하는 성공 절차를 제공하지 않는다. Nokia용 시스템 이미지나 루팅 파일을 TCL에 적용하지 않는다.
+- 원 프로젝트은 SELinux permissive를 선행 조건으로 안내한다. 본 저장소는 이 TCL에서 그 조건을 마련하는 성공 절차를 제공하지 않는다. Nokia용 시스템 이미지나 루팅 파일을 TCL에 적용하지 않는다.
 - `appscmd daemon`은 이미 존재하는 설치 브리지에 HTTP 요청을 전달하는 기능이다. 소켓이나 설치 권한을 생성하지 않는다.
 
 PC에서 먼저 확인한다.
@@ -68,7 +70,7 @@ adb shell ls -l /data/local/tmp/apps-uds.sock
 
 ## 브리지가 준비된 기기에서의 사용 순서
 
-아래는 upstream의 ADB 사용 예시다. 이 단말에서 확인한 내부 메뉴 방식과 구분하며, 전체 명령이 완벽하게 동작한다고 보장하지 않는다. 외부 앱의 설치 ZIP은 먼저 단말 내부 저장소로 옮긴다. 아래 예시는 내부 저장소의 `/data/local/tmp/`를 사용한다.
+아래는 원 프로젝트의 ADB 사용 예시다. 이 단말에서 확인한 내부 메뉴 방식과 구분하며, 전체 명령이 완벽하게 동작한다고 보장하지 않는다. 외부 앱의 설치 ZIP은 먼저 단말 내부 저장소로 옮긴다. 아래 예시는 내부 저장소의 `/data/local/tmp/`를 사용한다.
 
 ```sh
 adb push downloads/appscmd /data/local/tmp/appscmd
