@@ -42,6 +42,84 @@ NV 6828에서 B1 비트 하나만 켰다. 앞 8바이트는 `1a18000300010808 �
 
 **실제 B1 접속은 확인하지 못했다.** 관찰한 서빙셀은 B5 / EARFCN 2600이었다. 비트 활성화를 RF 하드웨어 지원이나 B1 개통 성공으로 해석하면 안 된다. VoLTE를 위해 이 변경이 필요한 것은 아니다.
 
+## OStore · appscmd — 앱 설치 (VoLTE 패치와 별개)
+
+아래는 upstream 문서·소스에 근거한 준비 및 실행 절차다. **이 저장소의 TCL 4056L / v5G5U에서 완료한 실기 검증 기록은 아니다.** 앞의 무루팅 VoLTE 작업만으로 앱 설치 권한이나 설치용 소켓이 생기지는 않는다. OStore upstream의 대상은 KaiOS 3.1이므로 KaiOS 3.0에서의 호환성도 별도로 확인해야 한다.
+
+### 1. 도구와 선행 조건 확인
+
+- PC에 Android Platform Tools(`adb`)를 준비하고, 기기에서 ADB 연결을 허용한다. DIAG 연결과 ADB 연결은 별개다.
+- 여기서는 **기기에서 실행하는 [gogogoghost/appscmd](https://github.com/gogogoghost/appscmd)**를 쓴다. [KaiOS 공식 PC용 appscmd](https://developer.kaiostech.com/docs/sfp-3.0/getting-started/env-setup/os-env-setup/)와 실행 위치·연결 방식이 다르다.
+- 이 appscmd는 `/data/local/tmp/apps-uds.sock`에 명령을 보낸다. 해당 소켓을 제공하는 기기 측 설치 브리지와 접근 권한이 먼저 준비돼 있어야 한다. **바이너리 복사나 `appscmd daemon` 실행만으로 이 소켓이 만들어지지는 않는다.**
+- upstream은 SELinux permissive를 선행 조건으로 안내한다. TCL v5G5U에서 그 조건과 설치 브리지를 마련하는 방법은 이 저장소에서 아직 검증하지 않았다. Nokia용 루팅·시스템 이미지를 TCL에 그대로 적용하지 않는다.
+
+PC에서 다음을 확인한다.
+
+```sh
+adb devices
+adb shell id
+adb shell getenforce
+adb shell ls -l /data/local/tmp/apps-uds.sock
+```
+
+`adb devices`에 기기가 나타나고, 설치 브리지 소켓에 접근할 수 있어야 다음 단계로 진행할 수 있다. 소켓이 없으면 먼저 해당 펌웨어에 맞는 설치 브리지 준비가 필요하다.
+
+### 2. 기기용 appscmd 설치 및 확인
+
+[appscmd 릴리스](https://github.com/gogogoghost/appscmd/releases/tag/0.1.0)에서 `appscmd` 바이너리를 내려받는다. 다음 명령은 PC에서 파일을 내려받은 폴더를 기준으로 실행한다.
+
+```sh
+adb push appscmd /data/local/tmp/appscmd
+adb shell chmod 755 /data/local/tmp/appscmd
+adb shell /data/local/tmp/appscmd list
+```
+
+앱 목록이 JSON으로 출력되는지 먼저 확인한다. `Unable to connect uds`가 나오면 설치 브리지 소켓의 존재·서비스 실행 상태·접근 권한을 점검한다. HTTP 데몬을 켜는 것만으로 해결되는 오류는 아니다.
+
+### 3. OStore 설치
+
+기존 `ostore`의 후속 프로젝트인 [OStore-Solid 릴리스](https://github.com/gogogoghost/ostore-solid/releases)에서 `ostore.zip`을 내려받는다. GitHub의 소스 코드 ZIP 대신 앱 설치용 ZIP을 사용한다. 직접 빌드한다면 [upstream 안내](https://github.com/gogogoghost/ostore-solid#development)에 따라 `bun install` 후 `./build.sh`를 실행하며, 결과는 `dist/ostore.zip`이다.
+
+```sh
+adb push ostore.zip /data/local/tmp/ostore.zip
+adb shell /data/local/tmp/appscmd install /data/local/tmp/ostore.zip
+adb shell /data/local/tmp/appscmd list
+```
+
+설치 결과와 목록을 확인한 뒤 휴대폰 앱 목록에서 OStore를 연다.
+
+### 4. OStore용 appscmd 데몬 실행
+
+별도 터미널에서 다음 명령을 실행한 상태로 유지한다.
+
+```sh
+adb shell /data/local/tmp/appscmd daemon
+```
+
+upstream 소스 기준으로 `server running on 127.0.0.1:5431...`가 출력된다. 이 데몬은 OStore의 HTTP 요청을 앞서 확인한 설치 브리지 소켓으로 전달한다. OStore를 완전히 종료했다 다시 열고 **Settings**에서 `appscmd` 모드의 감지 상태를 확인한다. OStore는 실행할 때 설치 백엔드를 탐색하며, 다른 사용 가능한 모드를 먼저 선택할 수도 있다.
+
+목록의 앱 하나를 설치한 후 휴대폰 앱 목록에서 실행되는지 확인한다. 재부팅 후에도 OStore에서 설치하려면 데몬이 다시 실행돼 있어야 한다. 위 명령은 자동 시작을 등록하지 않는다.
+
+### 5. 명령줄에서 앱 설치 및 오류 확인
+
+OStore를 거치지 않고 ZIP을 설치할 수도 있다. 이 경우 HTTP 데몬은 필요 없지만 설치 브리지는 여전히 필요하다.
+
+```sh
+adb push application.zip /data/local/tmp/application.zip
+adb shell /data/local/tmp/appscmd install /data/local/tmp/application.zip
+adb shell /data/local/tmp/appscmd list
+```
+
+| 증상 | 확인할 사항 |
+|---|---|
+| ADB에 기기가 안 보임 | USB 케이블, ADB 활성화·연결 허용, PC 드라이버 |
+| 바이너리 실행 거부·형식 오류 | 실행 권한과 기기용 ARM 바이너리 여부 |
+| `Unable to connect uds` | `apps-uds.sock`을 제공하는 브리지와 접근 권한 |
+| OStore에서 appscmd 미감지 | 데몬 실행 상태, `5431` 포트, OStore 재실행 |
+| 목록은 나오지만 설치 실패 | 설치 응답, 패키지 형식·권한, KaiOS 3.0 호환성 |
+
+구조와 명령은 [appscmd 사용법](https://github.com/gogogoghost/appscmd/blob/master/readme.md), [소켓 클라이언트](https://github.com/gogogoghost/appscmd/blob/master/src/uds.rs), [HTTP 데몬](https://github.com/gogogoghost/appscmd/blob/master/src/daemon.rs), [OStore 설치 모드](https://github.com/gogogoghost/ostore-solid#install-modes)를 참고했다. TCL에서의 설치 브리지 준비·OStore 설치·앱 실행·재부팅 후 동작은 추후 실기 검증 항목이다.
+
 ## 복원
 
 각 기기에서 변경 전에 읽은 원본 파일을 동일 경로에 되쓰고, 읽기 검증 후 재부팅한다. 전체 파티션 복원은 시험하지 않았다. 이 저장소에는 기기 전체 백업·가입자 식별정보·원본 SIP/DIAG 로그를 포함하지 않는다.
@@ -57,3 +135,4 @@ NV 6828에서 B1 비트 하나만 켰다. 앞 8바이트는 `1a18000300010808 �
 검증일: 2026-12-05. 단일 기기의 시험 결과.
 
 퀄컴 계열 KaiOS 기기들은 Diag 모드로 연결만 가능하다면 쉽게 패치가 가능할 것으로 보임
+
