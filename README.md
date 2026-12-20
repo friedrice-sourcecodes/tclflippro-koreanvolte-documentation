@@ -1,6 +1,6 @@
 # TCL Flip Pro · LG U+ VoLTE
 
-OpenAI Codex에서 GPT-6.1 Sol을 사용해 로그를 분석하고, 설정 파일을 검증하고, 작업 내용을 정리했음. 실제 단말 조작과 발신·문자·착신 시험은 직접 진행. 아래 내용은 TCL Flip Pro 한 대에서 확인한 기록.
+OpenAI Codex에서 GPT-6.1 Sol을 사용해 로그를 분석하고, 설정 파일을 검증하고, 작업 내용을 정리했음. 실제 단말 조작과 발신·문자·착신 시험은 직접 진행. 아래 내용은 TCL Flip Pro(언락, US Cellular판) 한 대에서 확인한 기록.
 
 <img width="240" height="320" alt="2026-12-05-21-26-23" src="https://github.com/user-attachments/assets/15a3ac01-033b-474a-8b3f-c1c0c2de7151" />
 
